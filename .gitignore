@@ -1,0 +1,6 @@
+plan-*.md
+__pycache__/
+.lake
+.gates/
+.venv/
+node_modules/
