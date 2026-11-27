@@ -1,4 +1,4 @@
-import Eip712.Basic
+import Eip712.Injective
 
 /-!
 # The EIP's own example
@@ -28,5 +28,19 @@ def mail : Message :=
 #guard domainSeparator domain = 0xf2cee375fa42b42143804025fc449deafd50cc031ca257e0b194a650a912090f
 #guard mail.hash = 0xc52c0ee5d84264471806290a3f2c4cecfc5490626bf912d01f240d7a274b371e
 #guard digest domain mail = 0xbe609aee343fb3c4b28e1df9e632fca64fcfaede20f02e86244efddf30957bd2
+
+/-! The hypotheses of `digest_inj` hold of the EIP's example, so the theorem is not vacuous. -/
+
+theorem mail_wellTyped : mail.WellTyped where
+  defs := by decide
+  primary := by decide
+  fields := by
+    simp [mail, defs, Types.members, FieldsHave, HasType]
+    decide
+
+theorem domain_wellTyped : domain.WellTyped where
+  chainId := by simp [domain]
+  verifyingContract := by simp [domain]
+  salt := by simp [domain]
 
 end Eip712.Example
