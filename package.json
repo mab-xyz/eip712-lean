@@ -1,0 +1,9 @@
+{
+  "name": "eip712-lean-vectors",
+  "private": true,
+  "description": "viem, one of the two references for vectors/cases.json (scripts/vectors-viem.mjs)",
+  "type": "module",
+  "dependencies": {
+    "viem": "2.58.8"
+  }
+}

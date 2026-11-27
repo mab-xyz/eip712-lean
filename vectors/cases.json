@@ -1,0 +1,218 @@
+[
+  {
+    "name": "mail",
+    "note": "The EIP's eth_signTypedData example (Mail/Person).",
+    "types": {
+      "EIP712Domain": [
+        {"name": "name", "type": "string"},
+        {"name": "version", "type": "string"},
+        {"name": "chainId", "type": "uint256"},
+        {"name": "verifyingContract", "type": "address"}
+      ],
+      "Person": [{"name": "name", "type": "string"}, {"name": "wallet", "type": "address"}],
+      "Mail": [
+        {"name": "from", "type": "Person"},
+        {"name": "to", "type": "Person"},
+        {"name": "contents", "type": "string"}
+      ]
+    },
+    "primaryType": "Mail",
+    "domain": {"name": "Ether Mail", "version": "1", "chainId": "1",
+               "verifyingContract": "0xcccccccccccccccccccccccccccccccccccccccc"},
+    "message": {
+      "from": {"name": "Cow", "wallet": "0xcd2a3d9f938e13cd947ec05abc7fe734df8dd826"},
+      "to": {"name": "Bob", "wallet": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+      "contents": "Hello, Bob!"
+    }
+  },
+  {
+    "name": "execute",
+    "note": "arbitrary-executor's Execute, its README reference vector.",
+    "types": {
+      "EIP712Domain": [
+        {"name": "name", "type": "string"},
+        {"name": "version", "type": "string"},
+        {"name": "chainId", "type": "uint256"},
+        {"name": "verifyingContract", "type": "address"}
+      ],
+      "Execute": [
+        {"name": "target", "type": "address"},
+        {"name": "value", "type": "uint256"},
+        {"name": "data", "type": "bytes"},
+        {"name": "nonce", "type": "uint256"}
+      ]
+    },
+    "primaryType": "Execute",
+    "domain": {"name": "ArbitraryExecutor", "version": "1", "chainId": "31337",
+               "verifyingContract": "0x5615deb798bb3e4dfa0139dfa1b3d433cc23b72f"},
+    "message": {
+      "target": "0x1234567890abcdef1234567890abcdef12345678",
+      "value": "1000000000000000000",
+      "data": "0xdeadbeef00112233445566778899aabbccddeeff0102030405060708090a0b0c0d0e0f",
+      "nonce": "7"
+    }
+  },
+  {
+    "name": "atomic-max",
+    "note": "Every atomic kind at its upper bound; empty bytes and string.",
+    "types": {
+      "EIP712Domain": [{"name": "name", "type": "string"}],
+      "Atoms": [
+        {"name": "u8", "type": "uint8"},
+        {"name": "u256", "type": "uint256"},
+        {"name": "i8", "type": "int8"},
+        {"name": "i256", "type": "int256"},
+        {"name": "t", "type": "bool"},
+        {"name": "a", "type": "address"},
+        {"name": "b1", "type": "bytes1"},
+        {"name": "b31", "type": "bytes31"},
+        {"name": "b32", "type": "bytes32"},
+        {"name": "bs", "type": "bytes"},
+        {"name": "s", "type": "string"}
+      ]
+    },
+    "primaryType": "Atoms",
+    "domain": {"name": "Atoms"},
+    "message": {
+      "u8": "255",
+      "u256": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "i8": "127",
+      "i256": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+      "t": true,
+      "a": "0xffffffffffffffffffffffffffffffffffffffff",
+      "b1": "0xff",
+      "b31": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "b32": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "bs": "0x",
+      "s": ""
+    }
+  },
+  {
+    "name": "atomic-min",
+    "note": "Every atomic kind at its lower bound; negative ints sign-extend; non-ASCII UTF-8.",
+    "types": {
+      "EIP712Domain": [{"name": "version", "type": "string"}],
+      "Atoms": [
+        {"name": "u8", "type": "uint8"},
+        {"name": "u256", "type": "uint256"},
+        {"name": "i8", "type": "int8"},
+        {"name": "i64", "type": "int64"},
+        {"name": "i256", "type": "int256"},
+        {"name": "f", "type": "bool"},
+        {"name": "a", "type": "address"},
+        {"name": "b1", "type": "bytes1"},
+        {"name": "b4", "type": "bytes4"},
+        {"name": "bs", "type": "bytes"},
+        {"name": "s", "type": "string"}
+      ]
+    },
+    "primaryType": "Atoms",
+    "domain": {"version": "2"},
+    "message": {
+      "u8": "0",
+      "u256": "0",
+      "i8": "-128",
+      "i64": "-1",
+      "i256": "-57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "f": false,
+      "a": "0x0000000000000000000000000000000000000000",
+      "b1": "0x00",
+      "b4": "0x12345678",
+      "bs": "0x00ff00",
+      "s": "héllo ✓ 🚀"
+    }
+  },
+  {
+    "name": "arrays",
+    "note": "Dynamic and fixed arrays of atomic, dynamic and struct elements; empty and nested arrays.",
+    "types": {
+      "EIP712Domain": [
+        {"name": "chainId", "type": "uint256"},
+        {"name": "verifyingContract", "type": "address"}
+      ],
+      "Point": [{"name": "x", "type": "int32"}, {"name": "y", "type": "int32"}],
+      "Shapes": [
+        {"name": "empty", "type": "uint256[]"},
+        {"name": "three", "type": "uint256[3]"},
+        {"name": "words", "type": "string[]"},
+        {"name": "blobs", "type": "bytes[]"},
+        {"name": "points", "type": "Point[]"},
+        {"name": "pair", "type": "Point[2]"},
+        {"name": "grid", "type": "uint8[2][]"},
+        {"name": "flags", "type": "bool[]"}
+      ]
+    },
+    "primaryType": "Shapes",
+    "domain": {"chainId": "137", "verifyingContract": "0x1111111111111111111111111111111111111111"},
+    "message": {
+      "empty": [],
+      "three": ["1", "2", "3"],
+      "words": ["a", "", "bc"],
+      "blobs": ["0x", "0x01", "0xdeadbeef"],
+      "points": [{"x": "1", "y": "-1"}, {"x": "-2147483648", "y": "2147483647"}],
+      "pair": [{"x": "0", "y": "0"}, {"x": "5", "y": "6"}],
+      "grid": [["1", "2"], ["3", "4"], ["255", "0"]],
+      "flags": [true, false, true]
+    }
+  },
+  {
+    "name": "sorted-deps",
+    "note": "Referenced types are sorted by name (code point order: upper case first), each once.",
+    "types": {
+      "EIP712Domain": [
+        {"name": "name", "type": "string"},
+        {"name": "version", "type": "string"},
+        {"name": "chainId", "type": "uint256"},
+        {"name": "verifyingContract", "type": "address"},
+        {"name": "salt", "type": "bytes32"}
+      ],
+      "zeta": [{"name": "v", "type": "uint256"}],
+      "Alpha": [{"name": "z", "type": "zeta"}, {"name": "w", "type": "address"}],
+      "Beta": [{"name": "a", "type": "Alpha"}, {"name": "zs", "type": "zeta[]"}],
+      "Top": [
+        {"name": "b", "type": "Beta"},
+        {"name": "a", "type": "Alpha"},
+        {"name": "z", "type": "zeta"}
+      ]
+    },
+    "primaryType": "Top",
+    "domain": {"name": "Sorted", "version": "1", "chainId": "1",
+               "verifyingContract": "0x2222222222222222222222222222222222222222",
+               "salt": "0xf2d857f4a3edcb9b78b4d503bfe733db1e3f6cdc2b7971ee739626c97e86a558"},
+    "message": {
+      "b": {"a": {"z": {"v": "1"}, "w": "0x3333333333333333333333333333333333333333"},
+            "zs": [{"v": "2"}, {"v": "3"}]},
+      "a": {"z": {"v": "4"}, "w": "0x4444444444444444444444444444444444444444"},
+      "z": {"v": "5"}
+    }
+  },
+  {
+    "name": "recursive",
+    "note": "A recursive struct type: a tree whose children are trees.",
+    "types": {
+      "EIP712Domain": [{"name": "name", "type": "string"}, {"name": "salt", "type": "bytes32"}],
+      "Tree": [{"name": "label", "type": "string"}, {"name": "children", "type": "Tree[]"}]
+    },
+    "primaryType": "Tree",
+    "domain": {"name": "Trees",
+               "salt": "0x0000000000000000000000000000000000000000000000000000000000000001"},
+    "message": {
+      "label": "root",
+      "children": [
+        {"label": "left", "children": []},
+        {"label": "right", "children": [{"label": "leaf", "children": []}]}
+      ]
+    }
+  },
+  {
+    "name": "no-members",
+    "note": "A struct type with zero members; a domain with only a verifying contract.",
+    "types": {
+      "EIP712Domain": [{"name": "verifyingContract", "type": "address"}],
+      "Empty": []
+    },
+    "primaryType": "Empty",
+    "domain": {"verifyingContract": "0x5555555555555555555555555555555555555555"},
+    "message": {}
+  }
+]
